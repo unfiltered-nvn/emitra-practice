@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>e-Mitra Practice — nakli forms, asli practice</title>
+<meta name="description" content="Rajasthan e-Mitra kaam seekhne ke liye practice site: typing drill, nakli forms, document checklist, receipt aur wallet practice.">
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#111827; --muted:#5b6478;
+    --line:#e2e6f0; --accent:#4338ca; --accent-soft:#eef0ff;
+    --ok:#0f766e; --ok-soft:#e6f6f3; --bad:#b91c1c; --bad-soft:#fdecec;
+    --warn:#92400e; --warn-soft:#fef3c7; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); font-size:17px; line-height:1.5;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;
+    -webkit-text-size-adjust:100%; padding-bottom:48px;
+  }
+  .topbar{position:sticky; top:0; z-index:30; background:#fff}
+  .banner{
+    position:static; background:var(--warn-soft); color:var(--warn);
+    border-bottom:2px solid #f6d78a; padding:9px 14px; font-weight:700; font-size:14px;
+    display:flex; gap:8px; align-items:center; justify-content:center; text-align:center;
+  }
+  .banner span.dot{width:9px;height:9px;border-radius:50%;background:#d97706;flex:none}
+  nav#tabs{
+    position:static; background:#fff; border-bottom:1px solid var(--line);
+    display:flex; gap:8px; overflow-x:auto; padding:10px 12px; scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  nav#tabs::-webkit-scrollbar{display:none}
+  nav#tabs button{
+    flex:none; border:1px solid var(--line); background:#fff; color:var(--muted);
+    font:inherit; font-size:15px; font-weight:600; padding:10px 14px; border-radius:999px;
+    min-height:44px; cursor:pointer; white-space:nowrap;
+  }
+  nav#tabs button.active{background:var(--accent); border-color:var(--accent); color:#fff}
+  main{max-width:720px; margin:0 auto; padding:16px 14px 40px}
+  .view{display:none}
+  .view.active{display:block; animation:fade .18s ease}
+  @keyframes fade{from{opacity:.4}to{opacity:1}}
+  h1{font-size:23px; line-height:1.3; margin:6px 0 6px}
+  h2{font-size:19px; margin:20px 0 8px}
+  h3{font-size:17px; margin:16px 0 6px}
+  p{margin:8px 0}
+  .muted{color:var(--muted)}
+  .small{font-size:14px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin:12px 0; box-shadow:0 1px 2px rgba(17,24,39,.04)}
+  .card.tight{padding:12px}
+  .practice-tag{
+    display:inline-block; background:var(--warn-soft); color:var(--warn); font-size:12px;
+    font-weight:800; letter-spacing:.4px; padding:4px 9px; border-radius:8px; border:1px solid #f6d78a;
+    text-transform:uppercase;
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--accent); color:#fff; border:0; border-radius:14px; font:inherit;
+    font-weight:700; font-size:17px; padding:15px 20px; min-height:54px; width:100%;
+    cursor:pointer; margin-top:10px;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:#fff; color:var(--accent); border:2px solid var(--accent)}
+  .btn.grey{background:#eef0f6; color:#374151; border:0}
+  .btn.small{font-size:15px; padding:11px 14px; min-height:46px; width:auto}
+  .row{display:flex; gap:10px; flex-wrap:wrap}
+  .row > *{flex:1 1 150px}
+  label{display:block; font-weight:700; font-size:15px; margin:14px 0 6px}
+  .hint{display:block; font-weight:500; color:var(--muted); font-size:13px; margin-top:3px}
+  input,select,textarea{
+    width:100%; font:inherit; font-size:17px; color:var(--ink); background:#fff;
+    border:2px solid var(--line); border-radius:12px; padding:13px 14px; min-height:52px;
+    -webkit-appearance:none; appearance:none;
+  }
+  input:focus,select,textarea:focus{outline:0; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  input.bad,select.bad{border-color:var(--bad); background:var(--bad-soft)}
+  input.good,select.good{border-color:var(--ok)}
+  .err{color:var(--bad); font-size:14px; font-weight:600; margin-top:5px; min-height:0}
+  .summary{border-radius:12px; padding:12px 14px; font-weight:700; margin:12px 0; display:none}
+  .summary.show{display:block}
+  .summary.bad{background:var(--bad-soft); color:var(--bad); border:1px solid #f3c1c1}
+  .summary.good{background:var(--ok-soft); color:var(--ok); border:1px solid #bfe6df}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0}
+  .chip{background:var(--accent-soft); color:var(--accent); border-radius:999px; padding:6px 11px; font-size:14px; font-weight:600}
+  .chip.ok{background:var(--ok-soft); color:var(--ok)}
+  .chip.warn{background:var(--warn-soft); color:var(--warn)}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:12px 0}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 10px; text-align:center}
+  .stat b{display:block; font-size:24px; line-height:1.2}
+  .stat span{font-size:12px; color:var(--muted); font-weight:600}
+  .type-target{
+    background:#fff; border:2px solid var(--line); border-radius:14px; padding:14px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:18px;
+    line-height:1.7; white-space:pre-wrap; word-break:break-word; max-height:210px; overflow:auto;
+  }
+  .c-ok{color:#0f766e}
+  .c-bad{color:#b91c1c; background:#fdecec; border-radius:3px}
+  .c-cur{background:#e0e7ff; border-radius:3px}
+  textarea#typeInput{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:17px; min-height:110px; resize:vertical}
+  .checkitem{display:flex; gap:12px; align-items:flex-start; padding:12px 4px; border-bottom:1px solid var(--line)}
+  .checkitem:last-child{border-bottom:0}
+  .checkitem input{width:26px; height:26px; min-height:26px; flex:none; margin:2px 0 0; accent-color:var(--accent)}
+  .checkitem span{font-size:16px}
+  .checkitem.done span{color:var(--muted); text-decoration:line-through}
+  .bar{background:#e9ecf5; border-radius:999px; height:12px; overflow:hidden; margin:6px 0 2px}
+  .bar > i{display:block; height:100%; background:var(--accent); border-radius:999px; transition:width .3s}
+  .bar.ok > i{background:var(--ok)}
+  .receipt{background:#fff; border:2px dashed #c7cede; border-radius:14px; padding:16px; margin-top:14px; position:relative; overflow:hidden}
+  .receipt .stamp{
+    position:absolute; top:14px; right:-6px; transform:rotate(8deg); color:#b91c1c;
+    border:2px solid #b91c1c; border-radius:6px; padding:3px 8px; font-size:12px; font-weight:800;
+    letter-spacing:1px; opacity:.85;
+  }
+  .kv{display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px dotted var(--line); font-size:15px}
+  .kv:last-child{border-bottom:0}
+  .kv b{text-align:right; word-break:break-word}
+  ul.clean{padding-left:20px; margin:8px 0}
+  ul.clean li{margin:5px 0}
+  footer{max-width:720px; margin:0 auto; padding:6px 16px 30px; color:var(--muted); font-size:13px; text-align:center}
+  .tablist{display:grid; gap:10px}
+  .biglink{
+    display:flex; gap:12px; align-items:center; background:#fff; border:1px solid var(--line);
+    border-radius:14px; padding:14px; font-weight:700; text-decoration:none; color:var(--ink); cursor:pointer;
+  }
+  .biglink .ic{font-size:22px}
+  .biglink .sub{display:block; font-weight:500; font-size:13px; color:var(--muted); margin-top:2px}
+  @media (min-width:640px){ .stats{grid-template-columns:repeat(4,1fr)} }
+</style>
+</head>
+<body>
+<div class="topbar">
+<div class="banner"><span class="dot"></span> Practice mode — nakli form. Yahan kuch bhi sarkari portal par jama nahi hota.</div>
+<nav id="tabs" aria-label="Sections"></nav>
+</div>
+<main id="main"></main>
+<footer>
+  <p>Ye ek practice site hai. Kisi sarkari portal, e-Mitra ya Jan Aadhaar se juda nahi hai. Sab naam, number aur address sample hain — asli kisi ka data yahan mat daalo.</p>
+</footer>
+<script>
+"use strict";
+/* ============================================================
+   e-Mitra Practice — single file app. No network calls, no backend.
+   Sab kuch browser ke localStorage mein rehta hai.
+   ============================================================ */
+/* ---------- state ---------- */
+var STORE = 'emitraPractice_v1';
+function blankState(){
+  return { typing:{tests:[],bestWpm:0,bestAcc:0,linesDone:0,testsDone:0},
+           forms:{}, checks:{}, wallet:{balance:1000, tx:[]}, receipts:0, commission:0 };
+}
+var S = blankState();
+try{
+  var raw = localStorage.getItem(STORE);
+  if(raw){ var p = JSON.parse(raw); S = Object.assign(blankState(), p); }
+}catch(e){ S = blankState(); }
+function save(){
+  try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){}
+}
+function $(sel, root){ return (root||document).querySelector(sel); }
+function el(tag, cls, txt){
+  var n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(txt !== undefined && txt !== null) n.textContent = txt;
+  return n;
+}
+function rupees(n){
+  var v = Math.round(Number(n)*100)/100;
+  return 'Rs ' + v.toLocaleString('en-IN', {maximumFractionDigits:2});
+}
+function todayStr(){
+  var d = new Date();
+  return d.getDate() + '/' + (d.getMonth()+1) + '/' + d.getFullYear();
+}
+function randDigits(n){
+  var s = '';
+  for(var i=0;i<n;i++) s += Math.floor(Math.random()*10);
+  return s;
+}
+function practiceId(){
+  return 'PRAC-' + new Date().getFullYear() + '-' + randDigits(6);
+}
+
+/* ---------- tab shell ---------- */
+var TABS = [
+  {id:'shuru',    label:'Shuru',        icon:'🏠'},
+  {id:'typing',   label:'Typing',       icon:'⌨️'},
+  {id:'jan',      label:'Jan Aadhaar',  icon:'👪'},
+  {id:'income',   label:'Aay',          icon:'💰'},
+  {id:'caste',    label:'Jaati',        icon:'📜'},
+  {id:'residence',label:'Niwas',        icon:'🏡'},
+  {id:'bill',     label:'Bijli Bill',   icon:'💡'},
+  {id:'receipt',  label:'Receipt',      icon:'🧾'},
+  {id:'wallet',   label:'Wallet',       icon:'👛'},
+  {id:'checklist',label:'Checklist',    icon:'✅'},
+  {id:'progress', label:'Progress',     icon:'📈'}
+];
+function buildShell(){
+  var nav = $('#tabs'), main = $('#main');
+  TABS.forEach(function(t){
+    var b = el('button', '', t.icon + ' ' + t.label);
+    b.type = 'button';
+    b.setAttribute('data-tab', t.id);
+    b.addEventListener('click', function(){ showTab(t.id); });
+    nav.appendChild(b);
+    var v = el('section', 'view');
+    v.id = 'view-' + t.id;
+    main.appendChild(v);
+  });
+}
+function showTab(id){
+  var tabs = document.querySelectorAll('#tabs button');
+  for(var i=0;i<tabs.length;i++) tabs[i].classList.toggle('active', tabs[i].getAttribute('data-tab')===id);
+  var views = document.querySelectorAll('.view');
+  for(var j=0;j<views.length;j++) views[j].classList.toggle('active', views[j].id === 'view-'+id);
+  window.scrollTo({top:0, behavior:'instant'});
+  try{ if(location.hash !== '#' + id) history.replaceState(null, '', '#' + id); }catch(e){}
+  if(id === 'progress') renderProgress();
+  if(id === 'wallet') renderWallet();
+  if(id === 'checklist') renderChecklist();
+}
+function tabButton(id, label){
+  var b = el('button', 'btn ghost', label);
+  b.type = 'button';
+  b.addEventListener('click', function(){ showTab(id); });
+  return b;
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+  var v = $('#view-shuru');
+  v.innerHTML = '';
+  v.appendChild(el('h1', '', 'e-Mitra practice — typing se form bharne tak'));
+  var p = el('p', 'muted');
+  p.textContent = 'Sab kuch practice ke liye hai. Jo bharoge wo kahin nahi jayega, sirf isi phone/laptop mein rehta hai. Pehle typing, phir forms.';
+  v.appendChild(p);
+
+  var card = el('div','card');
+  card.appendChild(el('span','practice-tag','Nakli data'));
+  var ul = el('ul','clean');
+  ['Naam, Aadhaar, mobile — sab sample hain. Asli kisi ka data mat daalo.',
+   'Har form par submit karte hi "practice" receipt milegi, asli jama kuch nahi hota.',
+   'Galti karne par Hindi mein bata dega ki kya galat hai.'].forEach(function(t){
+    ul.appendChild(el('li','',t));
+  });
+  card.appendChild(ul);
+  v.appendChild(card);
+
+  var list = el('div','tablist');
+  var items = [
+    ['typing','⌨️','Typing drill','1 minute test, WPM aur accuracy'],
+    ['jan','👪','Jan Aadhaar member add','Family ID, Aadhaar, mobile'],
+    ['income','💰','Aay praman patra','Income certificate form'],
+    ['caste','📜','Jaati praman patra','SC / ST / OBC / MBC / EWS'],
+    ['residence','🏡','Mool niwas praman','Residence certificate form'],
+    ['bill','💡','Bijli bill payment','Consumer number, amount'],
+    ['receipt','🧾','Receipt practice','Customer ka payment aur commission'],
+    ['wallet','👛','Wallet practice','Balance, refill, hisaab'],
+    ['checklist','✅','Document checklist','Har kaam ke kagaz'],
+    ['progress','📈','Progress','Kitna ho gaya']
+  ];
+  items.forEach(function(it){
+    var a = el('div','biglink');
+    a.appendChild(el('span','ic',it[1]));
+    var box = el('span');
+    box.appendChild(el('b','',it[2]));
+    box.appendChild(el('span','sub',it[3]));
+    a.appendChild(box);
+    a.addEventListener('click', function(){ showTab(it[0]); });
+    list.appendChild(a);
+  });
+  v.appendChild(el('h2','','Kahan se shuru karein'));
+  v.appendChild(list);
+}
+
+/* ---------- typing drill ---------- */
+var TYPE_LINES = [
+  'Ramesh Kumar Sharma S/o Mohan Lal Sharma',
+  'Village Manniwali Tehsil Chomu District Jaipur',
+  'Ward No 7 Near Govt School Post Office Road',
+  'Aadhaar 4821 7365 9024 Mobile 9414728305',
+  'Jan Aadhaar Family ID 0417285936',
+  'Annual income Rupees 1,45,000 only',
+  'Consumer No 4201873659 JVVNL Jaipur',
+  'Application No EMI/2026/041728 dated 09/12/2026',
+  'Pin Code 303702 State Rajasthan',
+  'Bank State Bank of India Branch Chomu A/c 3201456789',
+  'Caste OBC Creamy Layer No',
+  'Residence proof electricity bill June 2026',
+  'Applicant signature verified by operator',
+  'Date of birth 14/08/2006 place Chomu',
+  'Mobile recharge Rs 239 plan 28 days',
+  'Bill amount Rs 1,240 due date 20/12/2026',
+  'Father name Shri Mohan Lal Sharma age 52 years',
+  'Mother name Smt Kamla Devi age 48 years',
+  'Gram Panchayat Manniwali Block Chomu',
+  'Purpose of certificate admission in college'
+];
+var typing = {
+  mode:'practice', target:'', typed:'', start:0, timer:null, left:60, lineIdx:0, active:false
+};
+function pickLine(exclude){
+  var l = TYPE_LINES[Math.floor(Math.random()*TYPE_LINES.length)];
+  if(l === exclude) return pickLine(exclude);
+  return l;
+}
+function buildTestTarget(){
+  var parts = [];
+  for(var i=0;i<14;i++) parts.push(pickLine(''));
+  return parts.join(' ');
+}
+function renderTyping(){
+  var v = $('#view-typing');
+  v.innerHTML = '';
+  v.appendChild(el('h1','','Typing practice — English QWERTY'));
+  var p = el('p','muted small');
+  p.textContent = 'Jo line upar dikhe wahi neeche type karo. Keyboard par neeche mat dekho, screen dekho. Roz 10 minute kaafi hai.';
+  v.appendChild(p);
+
+  var stats = el('div','stats');
+  stats.id = 'typeStats';
+  stats.innerHTML = '<div class="stat"><b id="stWpm">0</b><span>WPM</span></div>' +
+                    '<div class="stat"><b id="stAcc">100%</b><span>Accuracy</span></div>' +
+                    '<div class="stat"><b id="stTime">--</b><span>Time</span></div>';
+  v.appendChild(stats);
+
+  var box = el('div','type-target');
+  box.id = 'typeTarget';
+  box.textContent = 'Upar wale button se practice shuru karo.';
+  v.appendChild(box);
+
+  var ta = el('textarea');
+  ta.id = 'typeInput';
+  ta.setAttribute('placeholder','Yahan type karo...');
+  ta.setAttribute('autocapitalize','off');
+  ta.setAttribute('autocorrect','off');
+  ta.setAttribute('autocomplete','off');
+  ta.setAttribute('spellcheck','false');
+  ta.addEventListener('input', onType);
+  v.appendChild(ta);
+
+  var row = el('div','row');
+  var b1 = el('button','btn','Practice shuru karo');
+  b1.type = 'button';
+  b1.addEventListener('click', function(){ startTyping('practice'); });
+  var b2 = el('button','btn ghost','1 minute test');
+  b2.type = 'button';
+  b2.addEventListener('click', function(){ startTyping('test'); });
+  row.appendChild(b1); row.appendChild(b2);
+  v.appendChild(row);
+
+  var res = el('div');
+  res.id = 'typeResult';
+  v.appendChild(res);
+
+  var hist = el('div','card');
+  hist.appendChild(el('h3','','Best score aur history'));
+  var hb = el('div');
+  hb.id = 'typeHistory';
+  hist.appendChild(hb);
+  v.appendChild(hist);
+  renderTypeHistory();
+}
+function startTyping(mode){
+  typing.mode = mode;
+  typing.typed = '';
+  typing.start = 0;
+  typing.left = 60;
+  typing.active = true;
+  typing.target = (mode === 'test') ? buildTestTarget() : pickLine('');
+  if(typing.timer) clearInterval(typing.timer);
+  typing.timer = null;
+  var ta = $('#typeInput');
+  ta.value = '';
+  ta.disabled = false;
+  ta.focus();
+  $('#typeResult').innerHTML = '';
+  $('#stTime').textContent = (mode === 'test') ? '60s' : 'chal raha';
+  paintTarget();
+  updateTypeStats();
+}
+function paintTarget(){
+  var box = $('#typeTarget');
+  box.innerHTML = '';
+  var frag = document.createDocumentFragment();
+  for(var i=0;i<typing.target.length;i++){
+    var ch = typing.target[i];
+    var sp = document.createElement('span');
+    var cls = 'c-pending';
+    if(i < typing.typed.length){
+      cls = (typing.typed[i] === ch) ? 'c-ok' : 'c-bad';
+    } else if(i === typing.typed.length && typing.active){
+      cls = 'c-cur';
+    }
+    sp.className = cls;
+    sp.textContent = ch;
+    frag.appendChild(sp);
+  }
+  box.appendChild(frag);
+}
+function typeCounts(){
+  var ok = 0, bad = 0;
+  for(var i=0;i<typing.typed.length;i++){
+    if(typing.typed[i] === typing.target[i]) ok++; else bad++;
+  }
+  return {ok:ok, bad:bad};
+}
+function updateTypeStats(){
+  var c = typeCounts();
+  var typedLen = typing.typed.length;
+  var acc = typedLen ? Math.round(c.ok / typedLen * 100) : 100;
+  var minutes = typing.start ? (Date.now() - typing.start)/60000 : 0;
+  var wpm = minutes > 0.01 ? Math.round((c.ok/5)/minutes) : 0;
+  if(typing.mode === 'test'){
+    var left = Math.max(0, 60 - Math.floor(minutes*60));
+    $('#stTime').textContent = left + 's';
+  }
+  $('#stWpm').textContent = wpm;
+  $('#stAcc').textContent = acc + '%';
+  return {wpm:wpm, acc:acc};
+}
+function onType(){
+  if(!typing.active) return;
+  var ta = $('#typeInput');
+  typing.typed = ta.value;
+  if(!typing.start) {
+    typing.start = Date.now();
+    if(typing.mode === 'test'){
+      typing.timer = setInterval(function(){
+        var left = 60 - Math.floor((Date.now() - typing.start)/1000);
+        if(left <= 0){ finishTyping(); } else { $('#stTime').textContent = left + 's'; updateTypeStats(); }
+      }, 250);
+    }
+  }
+  paintTarget();
+  updateTypeStats();
+  if(typing.mode === 'practice' && typing.typed.length >= typing.target.length){
+    var c = typeCounts();
+    if(c.bad === 0){
+      S.typing.linesDone = (S.typing.linesDone||0) + 1;
+      save();
+      typing.target = pickLine(typing.target);
+      typing.typed = '';
+      typing.start = 0;
+      ta.value = '';
+      paintTarget();
+      $('#stTime').textContent = 'chal raha';
+      var note = $('#typeResult');
+      note.innerHTML = '';
+      var n = el('div','summary good show','Line pura ho gaya. Agli line aa gayi.');
+      note.appendChild(n);
+      setTimeout(function(){ if(note.contains(n)) note.innerHTML=''; }, 2200);
+      return;
+    }
+  }
+}
+function finishTyping(){
+  typing.active = false;
+  if(typing.timer) clearInterval(typing.timer);
+  typing.timer = null;
+  var ta = $('#typeInput');
+  ta.disabled = true;
+  var c = typeCounts();
+  var typedLen = typing.typed.length;
+  var acc = typedLen ? Math.round(c.ok/typedLen*100) : 0;
+  var minutes = typing.start ? (Date.now() - typing.start)/60000 : 1;
+  var wpm = Math.round((c.ok/5)/Math.max(minutes, 0.1));
+  $('#stTime').textContent = 'khatam';
+  S.typing.testsDone = (S.typing.testsDone||0) + 1;
+  S.typing.tests.push({wpm:wpm, acc:acc, chars:c.ok, at:new Date().toISOString()});
+  if(S.typing.tests.length > 20) S.typing.tests = S.typing.tests.slice(-20);
+  if(wpm > (S.typing.bestWpm||0)) S.typing.bestWpm = wpm;
+  if(acc > (S.typing.bestAcc||0)) S.typing.bestAcc = acc;
+  save();
+  var res = $('#typeResult');
+  res.innerHTML = '';
+  var card = el('div','card');
+  card.appendChild(el('span','practice-tag','Test khatam'));
+  card.appendChild(el('h3','', wpm + ' WPM — accuracy ' + acc + '%'));
+  var msg = wpm >= 25 ? 'Bhai ye speed e-Mitra ke liye kaafi hai. Ab form bharne ki practice kar.'
+          : wpm >= 15 ? 'Achha ja raha hai. Roz 10 minute karo, 25 WPM aa jayega.'
+          : 'Shuru mein slow hona normal hai. Home row (a s d f j k l) par ungli rakho, neeche mat dekho.';
+  card.appendChild(el('p','muted small', msg));
+  var again = el('button','btn','Dobara test do');
+  again.type = 'button';
+  again.addEventListener('click', function(){ startTyping('test'); });
+  card.appendChild(again);
+  res.appendChild(card);
+  renderTypeHistory();
+}
+function renderTypeHistory(){
+  var box = $('#typeHistory');
+  if(!box) return;
+  box.innerHTML = '';
+  var best = el('p','small');
+  best.innerHTML = '<b>Best:</b> ' + (S.typing.bestWpm||0) + ' WPM &nbsp; <b>Best accuracy:</b> ' + (S.typing.bestAcc||0) + '% &nbsp; <b>Tests:</b> ' + (S.typing.testsDone||0);
+  box.appendChild(best);
+  if(!S.typing.tests.length){
+    box.appendChild(el('p','muted small','Abhi koi test nahi diya. "1 minute test" dabao.'));
+    return;
+  }
+  var last = S.typing.tests.slice(-6).reverse();
+  last.forEach(function(t){
+    var r = el('div','kv');
+    r.appendChild(el('span','', new Date(t.at).toLocaleDateString('en-IN')));
+    r.appendChild(el('b','', t.wpm + ' WPM / ' + t.acc + '%'));
+    box.appendChild(r);
+  });
+}
+
+/* ---------- validation ---------- */
+function digitsOnly(s){ return String(s||'').replace(/\D/g,''); }
+function checkRule(rule, val, field){
+  var v = String(val == null ? '' : val).trim();
+  var parts = rule.split(':');
+  var name = parts[0], arg = parts[1];
+  if(name === 'required'){
+    if(v === '') return field.label + ' khali hai — ye bharna zaroori hai.';
+    return '';
+  }
+  if(v === '') return '';
+  if(name === 'name'){
+    if(v.length < 3) return field.label + ' mein kam se kam 3 akshar likho.';
+    if(!/^[A-Za-z .]+$/.test(v)) return field.label + ' mein sirf English letters aur space chalein. Number ya symbol nahi.';
+    return '';
+  }
+  if(name === 'digits'){
+    var d = digitsOnly(v);
+    if(d.length !== Number(arg)) return field.label + ' ' + arg + ' ank ka hona chahiye (abhi ' + d.length + ' hain).';
+    return '';
+  }
+  if(name === 'aadhaar'){
+    var a = digitsOnly(v);
+    if(a.length !== 12) return 'Aadhaar 12 ank ka hota hai (abhi ' + a.length + ' hain).';
+    if(a[0] === '0' || a[0] === '1') return 'Aadhaar ka pehla ank 2 se 9 ke beech hota hai.';
+    return '';
+  }
+  if(name === 'mobile'){
+    var m = digitsOnly(v);
+    if(m.length !== 10) return 'Mobile number 10 ank ka hota hai (abhi ' + m.length + ' hain).';
+    if(!/^[6-9]/.test(m)) return 'Mobile number 6, 7, 8 ya 9 se shuru hota hai.';
+    return '';
+  }
+  if(name === 'pin'){
+    var p = digitsOnly(v);
+    if(p.length !== 6) return 'PIN code 6 ank ka hota hai (abhi ' + p.length + ' hain).';
+    if(p[0] === '0') return 'PIN code 0 se shuru nahi hota.';
+    return '';
+  }
+  if(name === 'date'){
+    var dt = new Date(v);
+    if(isNaN(dt.getTime())) return field.label + ' sahi date nahi hai.';
+    return '';
+  }
+  if(name === 'past'){
+    var d2 = new Date(v);
+    if(isNaN(d2.getTime())) return field.label + ' sahi date nahi hai.';
+    if(d2.getTime() > Date.now()) return field.label + ' aage ki date nahi ho sakti.';
+    return '';
+  }
+  if(name === 'amount'){
+    var n = Number(String(v).replace(/[^0-9.]/g,''));
+    if(!n || n <= 0) return field.label + ' mein 0 se bada number likho.';
+    if(arg && n > Number(arg)) return field.label + ' ' + rupees(arg) + ' se zyada nahi ho sakta.';
+    return '';
+  }
+  if(name === 'select'){
+    if(!v) return field.label + ' chunna zaroori hai.';
+    return '';
+  }
+  return '';
+}
+function validateField(field){
+  var input = document.getElementById('f_' + field.id);
+  var errBox = document.getElementById('e_' + field.id);
+  if(!input) return '';
+  var msg = '';
+  var rules = field.rules || [];
+  for(var i=0;i<rules.length;i++){
+    msg = checkRule(rules[i], input.value, field);
+    if(msg) break;
+  }
+  input.classList.toggle('bad', !!msg);
+  input.classList.toggle('good', !msg && String(input.value).trim() !== '');
+  if(errBox) errBox.textContent = msg;
+  return msg;
+}
+
+/* ---------- service definitions ---------- */
+var SERVICES = [
+  {
+    id:'jan', title:'Jan Aadhaar — member add', icon:'👪',
+    intro:'Naya member family mein jodne ka practice. Family ID 10 ank ka hota hai, member ka Aadhaar 12 ank ka.',
+    docs:['Member ka Aadhaar card','Jan Aadhaar card ya family ID ki print','Rishta proof (birth certificate ya affidavit)','Member ke naam par mobile number','Passport size photo'],
+    fields:[
+      {id:'jan_family', label:'Jan Aadhaar Family ID', hint:'10 ank', rules:['required','digits:10'], inputmode:'numeric', maxlength:10, ph:'0417285936'},
+      {id:'jan_name', label:'Member ka naam', hint:'English mein, jaise Aadhaar par hai', rules:['required','name'], ph:'Sita Devi'},
+      {id:'jan_rel', label:'Family head se rishta', type:'select', rules:['required','select'], options:['','Self','Wife','Son','Daughter','Mother','Father','Brother','Sister','Other']},
+      {id:'jan_dob', label:'Janam tithi', type:'date', hint:'Aadhaar se milti honi chahiye', rules:['required','past']},
+      {id:'jan_gender', label:'Ling (gender)', type:'select', rules:['required','select'], options:['','Female','Male','Other']},
+      {id:'jan_aadhaar', label:'Aadhaar number', hint:'12 ank, space ke bina', rules:['required','aadhaar'], inputmode:'numeric', maxlength:12, ph:'482173659024'},
+      {id:'jan_mobile', label:'Mobile number', hint:'10 ank, 6-9 se shuru', rules:['required','mobile'], inputmode:'numeric', maxlength:10, ph:'9414728305'},
+      {id:'jan_village', label:'Gaon / ward', rules:['required','name'], ph:'Manniwali'},
+      {id:'jan_pin', label:'PIN code', hint:'6 ank', rules:['required','pin'], inputmode:'numeric', maxlength:6, ph:'303702'}
+    ]
+  },
+  {
+    id:'income', title:'Aay praman patra', icon:'💰',
+    intro:'Income certificate ka form. Income saalana likhna hota hai, mahine ka nahi.',
+    docs:['Aadhaar card','Jan Aadhaar card','Ration card','Swayan ghoshna patra (self declaration)','Income proof — salary slip ya affidavit','Bank passbook ki copy'],
+    fields:[
+      {id:'inc_name', label:'Aavedak ka naam', rules:['required','name'], ph:'Ramesh Kumar Sharma'},
+      {id:'inc_father', label:'Pita ka naam', rules:['required','name'], ph:'Mohan Lal Sharma'},
+      {id:'inc_aadhaar', label:'Aadhaar number', rules:['required','aadhaar'], inputmode:'numeric', maxlength:12},
+      {id:'inc_mobile', label:'Mobile number', rules:['required','mobile'], inputmode:'numeric', maxlength:10},
+      {id:'inc_income', label:'Saalana income (Rs)', hint:'Poore saal ki income, mahine ki nahi', rules:['required','amount:5000000'], inputmode:'numeric', ph:'145000'},
+      {id:'inc_purpose', label:'Certificate kis kaam ke liye', type:'select', rules:['required','select'], options:['','Scholarship','Admission','Naukri / job','Loan','Other']},
+      {id:'inc_village', label:'Gaon / ward', rules:['required','name']},
+      {id:'inc_tehsil', label:'Tehsil', rules:['required','name'], ph:'Chomu'},
+      {id:'inc_district', label:'Zila', type:'select', rules:['required','select'], options:['','Jaipur','Sikar','Ajmer','Alwar','Jodhpur','Udaipur','Kota','Other']},
+      {id:'inc_pin', label:'PIN code', rules:['required','pin'], inputmode:'numeric', maxlength:6}
+    ]
+  },
+  {
+    id:'caste', title:'Jaati praman patra', icon:'📜',
+    intro:'Caste certificate. Category chunna sabse zaroori hai — SC, ST, OBC, MBC ya EWS.',
+    docs:['Aadhaar card','Jan Aadhaar card','Pita ya parivar ka purana jaati praman patra','Swayan ghoshna patra','Passport size photo'],
+    fields:[
+      {id:'caste_name', label:'Aavedak ka naam', rules:['required','name']},
+      {id:'caste_father', label:'Pita ka naam', rules:['required','name']},
+      {id:'caste_cat', label:'Category', type:'select', rules:['required','select'], options:['','SC','ST','OBC','MBC','EWS']},
+      {id:'caste_sub', label:'Jaati ka naam', hint:'Jaise Meena, Gurjar, Jat, Bairwa', rules:['required','name']},
+      {id:'caste_aadhaar', label:'Aadhaar number', rules:['required','aadhaar'], inputmode:'numeric', maxlength:12},
+      {id:'caste_mobile', label:'Mobile number', rules:['required','mobile'], inputmode:'numeric', maxlength:10},
+      {id:'caste_village', label:'Gaon / ward', rules:['required','name']},
+      {id:'caste_district', label:'Zila', type:'select', rules:['required','select'], options:['','Jaipur','Sikar','Ajmer','Alwar','Jodhpur','Udaipur','Kota','Other']},
+      {id:'caste_pin', label:'PIN code', rules:['required','pin'], inputmode:'numeric', maxlength:6}
+    ]
+  },
+  {
+    id:'residence', title:'Mool niwas praman patra', icon:'🏡',
+    intro:'Residence certificate. Yahan likhna hota hai ki aavedak kitne saal se Rajasthan mein reh raha hai.',
+    docs:['Aadhaar card','Jan Aadhaar card','Ration card','Address proof — bijli bill ya kirayanama','Passport size photo'],
+    fields:[
+      {id:'res_name', label:'Aavedak ka naam', rules:['required','name']},
+      {id:'res_father', label:'Pita / pati ka naam', rules:['required','name']},
+      {id:'res_aadhaar', label:'Aadhaar number', rules:['required','aadhaar'], inputmode:'numeric', maxlength:12},
+      {id:'res_mobile', label:'Mobile number', rules:['required','mobile'], inputmode:'numeric', maxlength:10},
+      {id:'res_years', label:'Kitne saal se Rajasthan mein', hint:'Saal mein, jaise 12', rules:['required','amount:100'], inputmode:'numeric', ph:'12'},
+      {id:'res_addr', label:'Ghar ka pura pata', hint:'Makan number, gali, mohalla', rules:['required'], ph:'Ward No 7, Near Govt School'},
+      {id:'res_village', label:'Gaon / ward', rules:['required','name']},
+      {id:'res_district', label:'Zila', type:'select', rules:['required','select'], options:['','Jaipur','Sikar','Ajmer','Alwar','Jodhpur','Udaipur','Kota','Other']},
+      {id:'res_pin', label:'PIN code', rules:['required','pin'], inputmode:'numeric', maxlength:6}
+    ]
+  },
+  {
+    id:'bill', title:'Bijli bill payment', icon:'💡',
+    intro:'Bill payment practice. Consumer number 10 ank ka hota hai. Amount bill par likha hota hai.',
+    docs:['Consumer number','Pichhle bill ki copy','Customer ka mobile number','Payment — cash ya UPI'],
+    fields:[
+      {id:'bill_consumer', label:'Consumer number', hint:'10 ank, bill par likha hota hai', rules:['required','digits:10'], inputmode:'numeric', maxlength:10, ph:'4201873659'},
+      {id:'bill_name', label:'Consumer ka naam', rules:['required','name']},
+      {id:'bill_amount', label:'Bill amount (Rs)', hint:'Bill par jo total hai', rules:['required','amount:20000'], inputmode:'numeric', ph:'1240'},
+      {id:'bill_mobile', label:'Mobile number', hint:'Receipt SMS isi par jayegi', rules:['required','mobile'], inputmode:'numeric', maxlength:10},
+      {id:'bill_mode', label:'Payment mode', type:'select', rules:['required','select'], options:['','Cash','UPI','Wallet']}
+    ]
+  }
+];
+function serviceById(id){
+  for(var i=0;i<SERVICES.length;i++) if(SERVICES[i].id === id) return SERVICES[i];
+  return null;
+}
+
+/* ---------- form rendering ---------- */
+function renderForm(service){
+  var v = $('#view-' + service.id);
+  v.innerHTML = '';
+  v.appendChild(el('span','practice-tag','Nakli form — practice'));
+  v.appendChild(el('h1','', service.icon + ' ' + service.title));
+  v.appendChild(el('p','muted small', service.intro));
+
+  var docs = el('div','card tight');
+  docs.appendChild(el('b','','Kagaz chahiye'));
+  var chips = el('div','chips');
+  service.docs.forEach(function(d){ chips.appendChild(el('span','chip', d)); });
+  docs.appendChild(chips);
+  docs.appendChild(el('p','muted small','Pura checklist "Checklist" tab mein tick kar sakte ho.'));
+  v.appendChild(docs);
+
+  var summary = el('div','summary');
+  summary.id = 'sum_' + service.id;
+  v.appendChild(summary);
+
+  var form = el('form');
+  form.setAttribute('novalidate','novalidate');
+  form.id = 'form_' + service.id;
+
+  service.fields.forEach(function(f){
+    var wrap = el('div');
+    var lab = el('label', '', f.label);
+    lab.setAttribute('for','f_' + f.id);
+    if(f.hint) lab.appendChild(el('span','hint', f.hint));
+    wrap.appendChild(lab);
+    var input;
+    if(f.type === 'select'){
+      input = el('select');
+      (f.options || []).forEach(function(o){
+        var op = el('option','', o === '' ? '— chuno —' : o);
+        op.value = o;
+        input.appendChild(op);
+      });
+    } else {
+      input = el('input');
+      input.type = f.type || 'text';
+      if(f.ph) input.setAttribute('placeholder', f.ph);
+      if(f.maxlength) input.setAttribute('maxlength', String(f.maxlength));
+      if(f.inputmode) input.setAttribute('inputmode', f.inputmode);
+      input.setAttribute('autocomplete','off');
+      input.setAttribute('autocorrect','off');
+      input.setAttribute('spellcheck','false');
+    }
+    input.id = 'f_' + f.id;
+    input.name = f.id;
+    input.addEventListener('blur', function(){ validateField(f); });
+    input.addEventListener('input', function(){
+      var e = document.getElementById('e_' + f.id);
+      if(e && e.textContent) validateField(f);
+    });
+    wrap.appendChild(input);
+    var err = el('div','err');
+    err.id = 'e_' + f.id;
+    wrap.appendChild(err);
+    form.appendChild(wrap);
+  });
+
+  var submit = el('button','btn','Form jama karo (practice)');
+  submit.type = 'submit';
+  form.appendChild(submit);
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    submitForm(service);
+  });
+  v.appendChild(form);
+
+  var out = el('div');
+  out.id = 'out_' + service.id;
+  v.appendChild(out);
+}
+function submitForm(service){
+  var errors = 0;
+  service.fields.forEach(function(f){
+    if(validateField(f)) errors++;
+  });
+  var summary = $('#sum_' + service.id);
+  summary.className = 'summary show bad';
+  if(errors){
+    summary.textContent = errors + ' jagah galti hai. Laal line wale field theek karo, phir jama karo.';
+    var firstBad = document.querySelector('#view-' + service.id + ' .bad');
+    if(firstBad) firstBad.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  summary.className = 'summary show good';
+  summary.textContent = 'Sab field sahi bhare hain. Neeche practice receipt dekho.';
+  var data = {};
+  service.fields.forEach(function(f){
+    data[f.label] = document.getElementById('f_' + f.id).value;
+  });
+  S.forms[service.id] = (S.forms[service.id] || 0) + 1;
+  save();
+  var out = $('#out_' + service.id);
+  out.innerHTML = '';
+  var rec = el('div','receipt');
+  rec.appendChild(el('div','stamp','PRACTICE'));
+  rec.appendChild(el('b','','Practice acknowledgement'));
+  rec.appendChild(el('p','muted small','Ye receipt sirf practice ke liye hai. Kisi bhi sarkari portal par ye form jama nahi hua.'));
+  var kv = function(k, val){
+    var r = el('div','kv');
+    r.appendChild(el('span','', k));
+    r.appendChild(el('b','', val));
+    rec.appendChild(r);
+  };
+  kv('Service', service.title);
+  kv('Application No', practiceId());
+  kv('Date', todayStr());
+  service.fields.forEach(function(f){ kv(f.label, data[f.label]); });
+  kv('Status', 'PRACTICE ONLY — jama nahi hua');
+  out.appendChild(rec);
+  var again = el('button','btn ghost','Naya form bharo');
+  again.type = 'button';
+  again.addEventListener('click', function(){
+    document.getElementById('form_' + service.id).reset();
+    var bad = document.querySelectorAll('#view-' + service.id + ' .bad, #view-' + service.id + ' .good');
+    for(var i=0;i<bad.length;i++) bad[i].classList.remove('bad','good');
+    var errs = document.querySelectorAll('#view-' + service.id + ' .err');
+    for(var j=0;j<errs.length;j++) errs[j].textContent = '';
+    summary.className = 'summary';
+    out.innerHTML = '';
+    showTab(service.id);
+  });
+  out.appendChild(again);
+  out.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ---------- checklist ---------- */
+function renderChecklist(){
+  var v = $('#view-checklist');
+  v.innerHTML = '';
+  v.appendChild(el('h1','','Document checklist'));
+  v.appendChild(el('p','muted small','Jab customer aaye to pehle kagaz check karo. Jo mil gaya use tick karo. Tick yahin save rehta hai.'));
+  SERVICES.forEach(function(service){
+    var card = el('div','card');
+    var head = el('div','row');
+    var t = el('b','', service.icon + ' ' + service.title);
+    head.appendChild(t);
+    card.appendChild(head);
+    var done = 0;
+    var list = el('div');
+    if(!S.checks[service.id]) S.checks[service.id] = service.docs.map(function(){ return false; });
+    service.docs.forEach(function(doc, idx){
+      var row = el('label','checkitem');
+      var cb = el('input');
+      cb.type = 'checkbox';
+      cb.checked = !!S.checks[service.id][idx];
+      if(cb.checked) row.classList.add('done');
+      cb.addEventListener('change', function(){
+        S.checks[service.id][idx] = cb.checked;
+        row.classList.toggle('done', cb.checked);
+        save();
+        renderChecklist();
+      });
+      row.appendChild(cb);
+      row.appendChild(el('span','', doc));
+      list.appendChild(row);
+      if(cb.checked) done++;
+    });
+    var bar = el('div','bar' + (done === service.docs.length ? ' ok' : ''));
+    var fill = el('i');
+    fill.style.width = Math.round(done/service.docs.length*100) + '%';
+    bar.appendChild(fill);
+    card.appendChild(bar);
+    card.appendChild(el('p','muted small', done + ' / ' + service.docs.length + ' tick ho gaye'));
+    card.appendChild(list);
+    v.appendChild(card);
+  });
+}
+
+/* ---------- receipt practice ---------- */
+var COMMISSION = {
+  bill:{flat:4, name:'Bijli bill payment'},
+  mobile:{pct:2, name:'Mobile recharge'},
+  jan:{flat:20, name:'Jan Aadhaar member add'},
+  income:{flat:30, name:'Aay praman patra'},
+  caste:{flat:30, name:'Jaati praman patra'},
+  residence:{flat:30, name:'Mool niwas praman'},
+  ration:{flat:15, name:'Ration card kaam'}
+};
+function commissionFor(key, amount){
+  var c = COMMISSION[key];
+  if(!c) return 0;
+  if(c.flat != null) return c.flat;
+  return Math.max(1, Math.round(amount * c.pct / 100));
+}
+function renderReceipt(){
+  var v = $('#view-receipt');
+  v.innerHTML = '';
+  v.appendChild(el('h1','','Receipt practice'));
+  v.appendChild(el('p','muted small','Customer ka payment lo, commission dekho, receipt banao. Sab sample hai — commission rate bhi sample hai, asli rate e-Mitra ke commission chart mein milta hai.'));
+
+  var bal = el('div','card tight');
+  bal.appendChild(el('b','','Wallet balance: ' + rupees(S.wallet.balance)));
+  bal.appendChild(el('p','muted small','Bill ya fee wallet se kati jaati hai, commission wallet mein aata hai.'));
+  v.appendChild(bal);
+
+  var form = el('form');
+  form.setAttribute('novalidate','novalidate');
+  form.id = 'form_receipt';
+
+  var fields = [
+    {id:'rc_name', label:'Customer ka naam', rules:['required','name'], ph:'Ramesh Kumar Sharma'},
+    {id:'rc_service', label:'Kaam kaun sa hai', type:'select', rules:['required','select'], options:['','bill','mobile','jan','income','caste','residence','ration'], labels:['','Bijli bill payment','Mobile recharge','Jan Aadhaar member add','Aay praman patra','Jaati praman patra','Mool niwas praman','Ration card kaam']},
+    {id:'rc_amount', label:'Amount (Rs)', hint:'Customer se kitna paisa aaya', rules:['required','amount:20000'], inputmode:'numeric', ph:'1240'},
+    {id:'rc_mode', label:'Paisa kaise aaya', type:'select', rules:['required','select'], options:['','Cash','UPI']}
+  ];
+  fields.forEach(function(f){
+    var wrap = el('div');
+    var lab = el('label','', f.label);
+    lab.setAttribute('for','f_' + f.id);
+    if(f.hint) lab.appendChild(el('span','hint', f.hint));
+    wrap.appendChild(lab);
+    var input;
+    if(f.type === 'select'){
+      input = el('select');
+      (f.options || []).forEach(function(o, i){
+        var label = (f.labels && f.labels[i]) ? f.labels[i] : (o === '' ? '— chuno —' : o);
+        var op = el('option','', label);
+        op.value = o;
+        input.appendChild(op);
+      });
+    } else {
+      input = el('input');
+      input.type = f.type || 'text';
+      if(f.ph) input.setAttribute('placeholder', f.ph);
+      if(f.inputmode) input.setAttribute('inputmode', f.inputmode);
+      input.setAttribute('autocomplete','off');
+    }
+    input.id = 'f_' + f.id;
+    input.addEventListener('blur', function(){ validateField(f); });
+    input.addEventListener('input', function(){
+      var e = document.getElementById('e_' + f.id);
+      if(e && e.textContent) validateField(f);
+    });
+    wrap.appendChild(input);
+    var err = el('div','err');
+    err.id = 'e_' + f.id;
+    wrap.appendChild(err);
+    form.appendChild(wrap);
+  });
+  var submit = el('button','btn','Receipt banao');
+  submit.type = 'submit';
+  form.appendChild(submit);
+  form.addEventListener('submit', function(ev){ ev.preventDefault(); submitReceipt(); });
+  v.appendChild(form);
+
+  var sum = el('div','summary');
+  sum.id = 'sum_receipt';
+  v.appendChild(sum);
+  var out = el('div');
+  out.id = 'out_receipt';
+  v.appendChild(out);
+}
+function submitReceipt(){
+  var fields = [
+    {id:'rc_name', label:'Customer ka naam', rules:['required','name']},
+    {id:'rc_service', label:'Kaam kaun sa hai', rules:['required','select']},
+    {id:'rc_amount', label:'Amount (Rs)', rules:['required','amount:20000']},
+    {id:'rc_mode', label:'Paisa kaise aaya', rules:['required','select']}
+  ];
+  var errors = 0;
+  fields.forEach(function(f){ if(validateField(f)) errors++; });
+  var sum = $('#sum_receipt');
+  if(errors){
+    sum.className = 'summary show bad';
+    sum.textContent = errors + ' field theek karo.';
+    return;
+  }
+  var name = $('#f_rc_name').value;
+  var key = $('#f_rc_service').value;
+  var amount = Number($('#f_rc_amount').value);
+  var mode = $('#f_rc_mode').value;
+  var comm = commissionFor(key, amount);
+  if(amount > S.wallet.balance){
+    sum.className = 'summary show bad';
+    sum.textContent = 'Wallet mein ' + rupees(S.wallet.balance) + ' hai, ' + rupees(amount) + ' chahiye. Pehle Wallet tab se refill karo.';
+    return;
+  }
+  var before = S.wallet.balance;
+  var after = before - amount + comm;
+  S.wallet.balance = after;
+  S.receipts = (S.receipts || 0) + 1;
+  S.commission = (S.commission || 0) + comm;
+  S.wallet.tx.push({date:new Date().toISOString(), name:name, service:COMMISSION[key].name, amount:amount, comm:comm, balance:after, mode:mode});
+  if(S.wallet.tx.length > 40) S.wallet.tx = S.wallet.tx.slice(-40);
+  save();
+  sum.className = 'summary show good';
+  sum.textContent = 'Receipt ban gayi. Commission ' + rupees(comm) + ' mila.';
+  var out = $('#out_receipt');
+  out.innerHTML = '';
+  var rec = el('div','receipt');
+  rec.appendChild(el('div','stamp','PRACTICE'));
+  rec.appendChild(el('b','','Practice receipt'));
+  var kv = function(k, val){
+    var r = el('div','kv');
+    r.appendChild(el('span','', k));
+    r.appendChild(el('b','', val));
+    rec.appendChild(r);
+  };
+  kv('Receipt No', practiceId());
+  kv('Date', todayStr());
+  kv('Customer', name);
+  kv('Kaam', COMMISSION[key].name);
+  kv('Amount', rupees(amount));
+  kv('Paisa aaya', mode);
+  kv('Commission (sample)', rupees(comm));
+  kv('Wallet pehle', rupees(before));
+  kv('Wallet ab', rupees(after));
+  rec.appendChild(el('p','muted small','Ye sirf practice hisaab hai. Asli commission rate e-Mitra commission chart se milta hai.'));
+  out.appendChild(rec);
+  var bal = document.querySelector('#view-receipt .card.tight b');
+  if(bal) bal.textContent = 'Wallet balance: ' + rupees(S.wallet.balance);
+  out.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ---------- wallet ---------- */
+function renderWallet(){
+  var v = $('#view-wallet');
+  v.innerHTML = '';
+  v.appendChild(el('h1','','Wallet practice'));
+  v.appendChild(el('p','muted small','e-Mitra mein kaam karne se pehle wallet mein paisa daalna padta hai. Yahan refill aur kharcha practice karo.'));
+
+  var card = el('div','card');
+  card.appendChild(el('span','practice-tag','Sample wallet'));
+  card.appendChild(el('h2','','Balance: ' + rupees(S.wallet.balance)));
+  var refillRow = el('div');
+  var lab = el('label','','Refill amount (Rs)');
+  lab.setAttribute('for','f_wl_amt');
+  refillRow.appendChild(lab);
+  var inp = el('input');
+  inp.id = 'f_wl_amt';
+  inp.setAttribute('inputmode','numeric');
+  inp.setAttribute('placeholder','500');
+  refillRow.appendChild(inp);
+  var err = el('div','err');
+  err.id = 'e_wl_amt';
+  refillRow.appendChild(err);
+  card.appendChild(refillRow);
+  var btn = el('button','btn','Wallet mein paisa daalo');
+  btn.type = 'button';
+  btn.addEventListener('click', function(){
+    var f = {id:'wl_amt', label:'Refill amount', rules:['required','amount:100000']};
+    var msg = checkRule('required', inp.value, f) || checkRule('amount:100000', inp.value, f);
+    err.textContent = msg;
+    inp.classList.toggle('bad', !!msg);
+    if(msg) return;
+    var amt = Number(inp.value);
+    S.wallet.balance += amt;
+    S.wallet.tx.push({date:new Date().toISOString(), name:'Refill', service:'Wallet refill', amount:0, comm:0, refill:amt, balance:S.wallet.balance, mode:'UPI'});
+    if(S.wallet.tx.length > 40) S.wallet.tx = S.wallet.tx.slice(-40);
+    save();
+    renderWallet();
+  });
+  card.appendChild(btn);
+  v.appendChild(card);
+
+  var h = el('div','card');
+  h.appendChild(el('b','','Hisaab'));
+  var tx = S.wallet.tx.slice(-10).reverse();
+  if(!tx.length){
+    h.appendChild(el('p','muted small','Abhi koi transaction nahi. Receipt tab se ek payment karo.'));
+  } else {
+    tx.forEach(function(t){
+      var r = el('div','kv');
+      var d = new Date(t.date);
+      r.appendChild(el('span','small', d.toLocaleDateString('en-IN') + ' · ' + (t.refill ? 'Refill' : t.service)));
+      var right = t.refill ? '+' + rupees(t.refill) : '-' + rupees(t.amount) + ' / +' + rupees(t.comm);
+      r.appendChild(el('b','small', right));
+      h.appendChild(r);
+    });
+  }
+  v.appendChild(h);
+
+  var reset = el('button','btn grey small','Wallet reset karo (Rs 1000)');
+  reset.type = 'button';
+  reset.addEventListener('click', function(){
+    S.wallet.balance = 1000;
+    S.wallet.tx = [];
+    save();
+    renderWallet();
+  });
+  v.appendChild(reset);
+}
+
+/* ---------- progress ---------- */
+function checklistCount(){
+  var total = 0, done = 0;
+  SERVICES.forEach(function(s){
+    total += s.docs.length;
+    var arr = S.checks[s.id] || [];
+    arr.forEach(function(b){ if(b) done++; });
+  });
+  return {done:done, total:total};
+}
+function renderProgress(){
+  var v = $('#view-progress');
+  v.innerHTML = '';
+  v.appendChild(el('h1','','Progress'));
+  v.appendChild(el('p','muted small','Sab kuch isi device mein save hai. Browser ka data clear karoge to ye bhi chala jayega.'));
+
+  var ck = checklistCount();
+  var formsDone = SERVICES.filter(function(s){ return (S.forms[s.id]||0) > 0; }).length;
+
+  var stats = el('div','stats');
+  var addStat = function(val, lab){
+    var d = el('div','stat');
+    d.appendChild(el('b','', String(val)));
+    d.appendChild(el('span','', lab));
+    stats.appendChild(d);
+  };
+  addStat(S.typing.bestWpm || 0, 'Best WPM');
+  addStat(S.typing.testsDone || 0, 'Typing tests');
+  addStat(formsDone + '/' + SERVICES.length, 'Forms bhare');
+  addStat(S.receipts || 0, 'Receipts');
+  v.appendChild(stats);
+
+  var pct = Math.round(
+    Math.min(1, (S.typing.bestWpm||0)/25) * 20 +
+    (formsDone / SERVICES.length) * 45 +
+    (ck.total ? ck.done/ck.total : 0) * 20 +
+    Math.min(1, (S.receipts||0)/5) * 15
+  );
+  var pc = el('div','card');
+  pc.appendChild(el('b','','Overall: ' + pct + '%'));
+  var bar = el('div','bar' + (pct >= 80 ? ' ok' : ''));
+  var fill = el('i');
+  fill.style.width = pct + '%';
+  bar.appendChild(fill);
+  pc.appendChild(bar);
+  v.appendChild(pc);
+
+  var list = el('div','card');
+  list.appendChild(el('b','','Har kaam ka haal'));
+  SERVICES.forEach(function(s){
+    var n = S.forms[s.id] || 0;
+    var r = el('div','kv');
+    r.appendChild(el('span','', s.icon + ' ' + s.title));
+    r.appendChild(el('b','', n ? ('bhara ✓ x' + n) : 'baaki'));
+    list.appendChild(r);
+  });
+  var r2 = el('div','kv');
+  r2.appendChild(el('span','','✅ Checklist'));
+  r2.appendChild(el('b','', ck.done + '/' + ck.total + ' tick'));
+  list.appendChild(r2);
+  var r3 = el('div','kv');
+  r3.appendChild(el('span','','🧾 Commission (practice)'));
+  r3.appendChild(el('b','', rupees(S.commission||0)));
+  list.appendChild(r3);
+  v.appendChild(list);
+
+  var next = el('div','card');
+  next.appendChild(el('b','','Ab kya karna hai'));
+  var msg;
+  if(!S.typing.testsDone) msg = 'Pehle 1 minute ka typing test do. Typing tab kholo.';
+  else if((S.typing.bestWpm||0) < 25) msg = 'Typing roz 10 minute karo. 25 WPM par form bharna aasan lagega.';
+  else if(formsDone < SERVICES.length) msg = 'Ab ek form pura bharo — jisme sabse zyada galti hui wo pehle.';
+  else if(ck.done < ck.total) msg = 'Checklist ke saare kagaz tick karo, taaki customer ke saamne kuch chhoot na jaye.';
+  else msg = 'Sab ho gaya. Ab asli e-Mitra portal par pehle chhote kaam — bijli bill, mobile recharge — se shuru karo.';
+  next.appendChild(el('p','', msg));
+  v.appendChild(next);
+
+  var reset = el('button','btn grey small','Poora progress reset karo');
+  reset.type = 'button';
+  reset.addEventListener('click', function(){
+    if(confirm('Sab progress, checklist aur wallet reset ho jayega. Pakka?')){
+      S = blankState();
+      save();
+      showTab('progress');
+    }
+  });
+  v.appendChild(reset);
+}
+
+/* ---------- boot ---------- */
+buildShell();
+renderHome();
+renderTyping();
+SERVICES.forEach(function(s){ renderForm(s); });
+renderReceipt();
+renderWallet();
+var startTab = (location.hash || '').replace('#','');
+var known = TABS.some(function(t){ return t.id === startTab; });
+showTab(known ? startTab : 'shuru');
+</script>
+</body>
+</html>
